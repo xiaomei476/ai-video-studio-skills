@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080">
+<title>天气工具怎样回答问题</title>
+<script src="./gsap.min.js"></script>
+<style>
+@font-face{font-family:"GuideYahei";src:local("Microsoft YaHei"),local("MicrosoftYaHei");font-weight:400}
+@font-face{font-family:"GuideYahei";src:local("Microsoft YaHei Bold"),local("MicrosoftYaHei-Bold");font-weight:600 900}
+@font-face{font-family:"GuideNumbers";src:local("Consolas Bold"),local("Consolas-Bold");font-weight:700}
+:root{--bg:#07191f;--mint:#79f3d0;--paper:#effbf4;--tangerine:#ffad68;--surface:#13383f}
+*{box-sizing:border-box;margin:0}
+body,html,#root{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"GuideYahei",sans-serif;background:var(--bg);color:var(--paper)}
+#root{position:relative;isolation:isolate;background:radial-gradient(ellipse 52% 68% at 72% 44%,#15565c80,transparent),radial-gradient(ellipse at 0 0,#10384180,transparent 62%)}
+#back{position:absolute;inset:0;pointer-events:none}
+.scene-content{width:100%;height:100%;padding:110px 110px 212px 142px;display:flex;flex-direction:column;gap:0;justify-content:center}
+.layout{display:grid;grid-template-columns:855px 1fr;align-items:center;gap:54px}
+.copy{display:flex;flex-direction:column;position:relative;gap:0;z-index:2}
+.tag{font-size:38px;font-weight:600;letter-spacing:3px;display:flex;align-items:center;gap:20px;height:60px}
+.tag.ask{color:var(--tangerine)}
+.tag.reply{color:var(--mint)}
+.tag svg{width:48px;height:48px}
+h1{font-size:107px;line-height:1.28;letter-spacing:2px;font-weight:700;margin-top:15px}
+.route{height:88px;width:807px;margin:8px 0}
+.place{display:inline-flex;align-items:center;gap:11px;margin-left:16px;font-size:35px;letter-spacing:0;color:var(--paper);font-weight:400}
+.place svg{width:33px;height:36px;color:var(--tangerine)}
+.reading{display:flex;align-items:center;gap:32px;height:210px;margin-top:14px}
+.rain-label{font-weight:500;font-size:70px;letter-spacing:1px}
+.percent{font:700 208px/.95 "GuideNumbers",monospace;font-variant-numeric:tabular-nums;letter-spacing:-12px;color:var(--mint);display:flex;align-items:baseline}
+.percent small{font-size:114px;letter-spacing:-3px;padding-left:14px}
+#dial{width:760px;height:760px;position:relative}
+#dial svg{width:100%;height:100%;overflow:visible;display:block}
+#demo{display:flex;gap:12px;align-items:center;position:absolute;right:105px;top:73px;font-size:28px;letter-spacing:3px;color:#b4d9d6}
+#demo:before{content:"";width:12px;height:12px;display:block;border:2px solid var(--tangerine);border-radius:50%}
+</style></head>
+<body><main id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="4" data-fps="24">
+<svg id="back" data-layout-ignore="true" width="1920" height="1080" viewBox="0 0 1920 1080">
+ <defs><pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="1.15" fill="#8cd6cc" opacity=".18"/></pattern>
+ <radialGradient id="maskglow"><stop offset=".4" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="fade"><ellipse cx="1320" cy="450" rx="1040" ry="514" fill="url(#maskglow)"/></mask>
+ </defs>
+ <rect width="1920" height="1080" fill="url(#dots)" mask="url(#fade)"/>
+ <g id="isobars" fill="none" stroke="#7bd0ce" stroke-width="1.65" opacity=".11"></g>
+</svg>
+<div class="scene-content" id="scene">
+ <div class="layout">
+  <div class="copy">
+   <div class="tag ask"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linejoin="round"><path d="M5 12 Q5 6 11 6H37Q43 6 43 12V29Q43 35 37 35H22L10 43V35Q5 35 5 29Z"/><path d="M14 20H18 M22 20H26 M30 20H34"/></svg>你的提问</div>
+   <h1>今天会下雨吗？</h1>
+   <svg class="route" viewBox="0 0 807 88" fill="none" stroke-width="2">
+     <path d="M24 10V68M14 57L24 68 34 57" stroke="#79f3d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M62 40H806" stroke="#75b5b6" opacity=".35"/><path d="M62 40H806" id="signal" stroke="#79f3d0" stroke-dasharray="30 760"/>
+   </svg>
+   <div class="tag reply"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="40" height="40" rx="13"/><path d="M13 24l8 8 15-17"/></svg>天气工具返回<span class="place"><svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 33C13 30 4 21 4 14a12 12 0 1 1 24 0C28 21 19 30 16 33Z"/><circle cx="16" cy="14" r="4"/></svg>杭州 · 今天</span></div>
+   <div class="reading"><span class="rain-label">降雨概率</span><span class="percent">70<small>%</small></span></div>
+  </div>
+  <div id="dial" data-layout-ignore="true">
+   <svg viewBox="0 0 760 760">
+    <defs>
+     <radialGradient id="disc" cx=".38" cy=".25" r=".78"><stop stop-color="#285e65" stop-opacity=".9"/><stop offset=".74" stop-color="#0a2b33"/><stop offset="1" stop-color="#071e26"/></radialGradient>
+     <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9de3d8"/><stop offset=".34" stop-color="#1d5660"/><stop offset=".57" stop-color="#092126"/><stop offset="1" stop-color="#42767c"/></linearGradient>
+     <linearGradient id="body" x1="0" y1=".1" x2=".45" y2="1"><stop stop-color="#f1fff9"/><stop offset=".58" stop-color="#cbf5ed"/><stop offset=".94" stop-color="#80c2c1"/><stop offset="1" stop-color="#5badaa"/></linearGradient>
+     <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="#569c9d"/><stop offset=".29" stop-color="#28686c"/><stop offset=".65" stop-color="#195960"/><stop offset="1" stop-color="#367b80"/></linearGradient>
+     <linearGradient id="drip" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#79f3d0"/><stop offset="1" stop-color="#79f3d0" stop-opacity=".15"/></linearGradient>
+     <path id="fluff" d="M249 425a83 83 0 0 1 2-166q19-89 124-89c78 0 122 63 125 116a69.5 69.5 0 1 1 11 139Z"/>
+     <linearGradient id="rainFade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="black"/><stop offset=".12" stop-color="white"/><stop offset=".78" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="rainBounds" maskUnits="userSpaceOnUse" x="195" y="440" width="366" height="187"><rect x="195" y="440" width="366" height="187" fill="url(#rainFade)"/></mask>
+    </defs>
+    <g id="instrument">
+     <circle cx="380" cy="380" r="366" fill="#05151b" stroke="#386266" stroke-width="1"/>
+     <circle cx="380" cy="380" r="359" fill="url(#disc)" stroke="url(#shell)" stroke-width="8"/>
+     <g stroke="#96cfc4" stroke-width="1.4" opacity=".23" fill="none">
+      <circle cx="380" cy="380" r="270"/><circle cx="380" cy="380" r="197"/><circle cx="380" cy="380" r="118"/>
+      <path d="M380 105V655 M105 380H655 M185 185L575 575 M185 575L575 185" stroke-dasharray="5 7"/>
+     </g>
+     <g id="ticks"></g>
+     <circle cx="380" cy="380" r="300" fill="none" stroke="#467078" stroke-width="10" stroke-opacity=".38"/>
+     <circle id="arc" cx="380" cy="380" r="300" pathLength="100" fill="none" stroke="#79f3d0" stroke-width="10" stroke-dasharray="70 100" stroke-linecap="round" transform="rotate(-90 380 380)"/>
+     <g id="pin"><circle cx="380" cy="80" r="21" fill="#05151b"/><circle cx="380" cy="80" r="14" fill="#ffad68"/></g>
+    </g>
+    <g id="sky">
+     <g mask="url(#rainBounds)"><g id="rain" stroke="url(#drip)" stroke-width="16" stroke-linecap="round"></g></g>
+     <g id="cloud">
+      <use href="#fluff" y="26" fill="#06161c" opacity=".38"/>
+      <use href="#fluff" y="13" fill="url(#rim)" stroke="#75bcc0" stroke-width="2"/>
+      <use href="#fluff" fill="url(#body)" stroke="#e4fcf7" stroke-opacity=".8" stroke-width="2.6"/>
+      <path d="M193 350 Q191 292 251 288 M279 273 Q292 203 361 199" fill="none" stroke="white" opacity=".74" stroke-width="6" stroke-linecap="round"/>
+     </g>
+    </g>
+   </svg>
+  </div>
+ </div>
+</div>
+<div id="demo">模拟示例</div>
+</main>
+<script>
+const svg=(selector,tag,attrs)=>{let e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(let [k,v] of Object.entries(attrs)) e.setAttribute(k,v);document.querySelector(selector).appendChild(e)};
+for(let i=0;i<100;i++){let heavy=i%5===0;svg('#ticks','path',{d:'M380 40V'+(heavy?62:50),transform:'rotate('+(i*3.6)+' 380 380)',stroke:heavy?'#98d8d3':'#5b969b','stroke-width':heavy?3:2})}
+for(let i=0;i<12;i++){svg('#isobars','path',{d:'M740 -100C960 121 1187 60 1106 348S1025 779 1465 709 1565 1050 2150 870',transform:'translate('+(i*24)+' '+(-i*17)+')'})}
+for(let i=0;i<5;i++){for(let j=0;j<6;j++){let x=262+i*55+j*27,y=627-j*89+(i%2)*36;svg('#rain','path',{d:'M'+x+' '+y+'l-16 51'})}}
+const tl=gsap.timeline({paused:true});
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+tl.from('.ask',{x:-20,opacity:.55,duration:.33,ease:'sine.out'},.1)
+ .from('h1',{y:26,opacity:.18,duration:.39,ease:'power3.out'},.16)
+ .from('#instrument',{opacity:.56,rotation:-9,svgOrigin:'380 380',duration:.87,ease:'power2.out'},.1)
+ .from('#cloud',{opacity:.12,y:13,scale:.94,svgOrigin:'380 310',duration:.61,ease:'circ.out'},.23)
+ .from('.route',{opacity:0,scaleX:0,transformOrigin:'left',duration:.44,ease:'power1.inOut'},.78)
+ .from('#signal',{strokeDashoffset:-712,duration:.51,ease:'sine.inOut'},1.02)
+ .from('.reply',{x:34,opacity:0,duration:.41,ease:'expo.out'},1.17)
+ .from('.rain-label',{opacity:0,y:20,duration:.5,ease:'power4.out'},1.38)
+ .from('#arc',{strokeDashoffset:70,duration:.93,ease:'power2.inOut'},1.45)
+ .to('#pin',{rotation:252,svgOrigin:'380 380',duration:.93,ease:'power2.inOut'},1.45)
+ .from('.percent',{opacity:0,scale:.82,transformOrigin:'left center',duration:.5,ease:'back.out(1.1)'},1.78)
+ .from('#rain',{opacity:0,duration:.27,ease:'sine.out'},1.59)
+ .to('#rain',{x:-54,y:178,duration:.79,ease:'none',repeat:2},1.62)
+ .to('#cloud',{x:7,y:-8,duration:1.45,ease:'sine.inOut'},2.54);
+tl.seek(0);
+</script></body></html>

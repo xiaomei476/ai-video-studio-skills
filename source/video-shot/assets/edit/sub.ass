@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Voice,Microsoft YaHei,62,&H00F2FAFC,&H0066E8CC,&H00170F06,&H880F0803,-1,0,0,0,100,100,1,0,1,3,2,2,80,80,64,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.12,0:00:02.55,Voice,,0,0,0,,回车都按了，怎么还没回？
+Dialogue: 0,0:00:02.79,0:00:05.06,Voice,,0,0,0,,第一次在电脑上跑模型
+Dialogue: 0,0:00:05.20,0:00:07.08,Voice,,0,0,0,,得先从硬盘读到内存
+Dialogue: 0,0:00:07.12,0:00:09.58,Voice,,0,0,0,,再把一部分送进显存
