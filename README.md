@@ -2,7 +2,9 @@
 
 **一刀落下，一头鲸吹起月亮。** 这五部短片都用到了 Video Shot，一套在 Windows 上配合 Codex 使用的视频制作技能。
 
-![五部作品依次展现双刀相撞、姐弟争剑、七枚镜片合拢、飞行器穿闸和鲸吹起月亮](source/showcase/Video-Shot.gif)
+[![五部作品依次展现双刀相撞、姐弟争剑、七枚镜片合拢、飞行器穿闸和鲸吹起月亮。点击在 YouTube 观看有声版](source/showcase/Video-Shot.gif)](https://www.youtube.com/watch?v=zyPPZSm3OFc)
+
+**[在 YouTube 观看 28.5 秒有声版](https://www.youtube.com/watch?v=zyPPZSm3OFc)** · [在 Agensi 免费使用](https://www.agensi.io/skills/video-shot)
 
 *《斩影》 · 《照雪认主》 · 《曜隙 50》 · 《掠日线》 · 《吹月亮的鲸》*
 
@@ -12,7 +14,7 @@
 
 我们让每个角色的两种候选声线试演相同的台词，隐藏名字，连着听平静、质问和收尾的几句。选定后，保留原画和音乐，重配全部对白，再按新录音的停顿重剪 27 个镜头。弟弟发令时停了近半秒，姐姐追问“谁逼的？”时却几乎没给他喘气的机会。
 
-[看配音选角与重录方法](source/video-shot/references/voice-studio.md) · [查看中英文作品介绍](source/showcase/Listing.md) · [在 Agensi 查看 Video Shot](https://www.agensi.io/skills/video-shot)
+[看配音选角与重录方法](source/video-shot/references/voice-studio.md) · [查看中英文作品介绍](source/showcase/Listing.md)
 
 ### 从最难的几秒开始
 
