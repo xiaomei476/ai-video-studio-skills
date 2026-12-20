@@ -35,3 +35,4 @@ logs/
 *.onnx
 *.pt
 *.zip
+/source/video-shot/scripts/studio.local.json

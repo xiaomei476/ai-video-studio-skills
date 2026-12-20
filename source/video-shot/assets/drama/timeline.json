@@ -1,0 +1,19 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frames": 96,
+  "continuity": true,
+  "shots": [
+    {"start": 0, "end": 24, "action": "酒杯送到唇边，杯沿有一道缺口。"},
+    {"start": 24, "end": 48, "action": "回忆闪过，缺口边凝着一滴黑血。"},
+    {"start": 48, "end": 84, "action": "太子收回手，抬眼看向送酒人。", "lip": "太子", "faces": {"太子": "prince-v1"}},
+    {"start": 84, "end": 96, "action": "送酒人的笑僵住。", "faces": {"送酒人": "servant-v1"}}
+  ],
+  "cues": [
+    {"start": 4, "end": 42, "role": "太子", "delivery": "心声", "text": "上辈子，就是这只杯子。",
+     "voice": "zh-CN-YunjianNeural", "rate": -5, "pitch": -7, "fx": "hall-v1", "ref": "prince-v1"},
+    {"start": 52, "end": 89, "role": "太子", "delivery": "对白", "text": "这一杯，赏你了。",
+     "voice": "zh-CN-YunjianNeural", "rate": -5, "pitch": -7, "fx": "hall-v1", "ref": "prince-v1"}
+  ]
+}

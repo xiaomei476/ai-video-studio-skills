@@ -3,8 +3,11 @@ import argparse, hashlib, json, os, shutil, subprocess as sp, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 WORK=Path.cwd().resolve()
-ap=argparse.ArgumentParser(description=__doc__)
-ap.add_argument('engine',choices=['blender','motion','hyperframes','comfy','edit','ae','ps','manim','board'])
+if sys.argv[1:2] == ['auto']:
+    from studio import main as studio_main
+    raise SystemExit(studio_main(sys.argv[2:]))
+ap=argparse.ArgumentParser(description=__doc__, epilog='Use auto doctor, auto plan or auto run for task routing.')
+ap.add_argument('engine',choices=['blender','motion','hyperframes','comfy','edit','ae','ps','manim','board','drama'])
 ap.add_argument('action',choices=['init','plan','keys','render','check','sound'])
 ap.add_argument('folder',type=Path)
 ap.add_argument('--approved',action='store_true')
@@ -56,6 +59,13 @@ if engine=='comfy':
     if a.drafts:args+=['--drafts']
     execute(args,WORK);sys.exit(0)
 if not d.is_dir():ap.error('init first')
+if engine=='drama':
+    if action not in ('check','sound'):ap.error('drama supports init, check and sound')
+    args=py+[ROOT/'scripts/check_drama.py',d/'timeline.json']
+    if action=='sound':args+=['--listen']
+    if a.input:args+=['--video',a.input.resolve()]
+    execute(args)
+    sys.exit(0)
 jobs={
   'manim':dict(plan=['run.py','keys','--plan'],keys=['run.py','keys'],render=['run.py','render','--approved'],check=['run.py','check']),
   'board':dict(plan=['run.py','plan','--device',a.device],keys=['run.py','keys','--device',a.device],render=['run.py','render','--device',a.device,'--approved'],check=['run.py','check']),

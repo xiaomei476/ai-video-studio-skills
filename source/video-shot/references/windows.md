@@ -4,7 +4,7 @@
 
 ## 运行环境
 
-2026-12-15 增补见 [Manim、Inkscape → Blender 和 Resolve](diagram-board.md)。前两条可按镜头调用，Resolve 仅验证过状态查询。
+2026-12-15 增补见 [Manim、Inkscape → Blender 和 Resolve](diagram-board.md)。前两条可按镜头调用，Resolve 已扩展到[离线 XML 交接](resolve-bridge.md)。见[自动选工具](studio.md)。
 
 - 编排 Python 3.12.10 使用本地 Python 环境。Node 24.18.0 在 `<VIDEO_SHOT_NODE>`。FFmpeg 与 FFprobe 9.0 在 本地安装目录，命令从 PATH 调用。先复核版本。
 - Motion Showreel 脚本在 `<MOTION_SCRIPTS>`，Playwright 1.63.0。模板运行 `run.py keys` 检查文字边界和确定性，随后 `run.py encode` 与 `run.py check`。Windows 预检遇到时间戳字体问题用附带 inspect-win.mjs，仅当前进程指定字体。CPU 路线适合 Canvas 2D，不适用 WebGL。
