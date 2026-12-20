@@ -1,6 +1,22 @@
-# AI Video Studio Skills
+# Video Shot · 从分镜到成片
 
-`video-shot` 将竖屏漫剧、科普和教程拆成可以单独编辑、预览、验收和替换的镜头。剧情片先写谁在争什么，科普片先写观众需要看懂什么。按镜头选用角色原画、ComfyUI、Manim、Inkscape、Blender、Motion Showreel 或 HyperFrames，最后用 Adobe 工具和 FFmpeg 完成包装与后期。
+**一刀落下，一头鲸吹起月亮。** 这五部短片都用到了 Video Shot，一套在 Windows 上配合 Codex 使用的视频制作技能。
+
+![五部作品依次展现双刀相撞、姐弟争剑、七枚镜片合拢、飞行器穿闸和鲸吹起月亮](source/showcase/Video-Shot.gif)
+
+*《斩影》 · 《照雪认主》 · 《曜隙 50》 · 《掠日线》 · 《吹月亮的鲸》*
+
+### 38 秒的漫剧，为什么重录了 16 句对白？
+
+《照雪认主》里，弟弟认定家传宝剑只听他的。姐姐只回了一句“那就让它自己选。”第一版里，意气风发的弟弟听起来老了几十岁，姐姐一句“你的剑？”又太像小姑娘。
+
+我们让每个角色的两种候选声线试演相同的台词，隐藏名字，连着听平静、质问和收尾的几句。选定后，保留原画和音乐，重配全部对白，再按新录音的停顿重剪 27 个镜头。弟弟发令时停了近半秒，姐姐追问“谁逼的？”时却几乎没给他喘气的机会。
+
+[看配音选角与重录方法](source/video-shot/references/voice-studio.md) · [查看中英文作品介绍](source/showcase/Listing.md) · [在 Agensi 查看 Video Shot](https://www.agensi.io/skills/video-shot)
+
+### 从最难的几秒开始
+
+剧情片先写谁在争什么，科普片先写观众需要看懂什么。用 `video-shot` 把剧本拆成能单独预览和替换的镜头。先听一句对手戏，或试播一个关键动画，再决定整片的节奏。可以按镜头选用角色原画、ComfyUI、Manim、Inkscape、Blender、Motion Showreel 或 HyperFrames，再用 Adobe 工具和 FFmpeg 完成后期。
 
 制作短剧时从 [竖屏漫剧](source/video-shot/references/drama.md) 开始。在下方快速上手的工作目录内，执行 `python -B $route drama init ep01`，修改生成的 `ep01/timeline.json`，再执行 `python -B $route drama check ep01` 核对时间线、同角色的声线设置与定妆照标识。每句都配好干声后，用 `python -B $route drama sound ep01` 按角色串听，结合首中尾近景复核。成片用 `python -B $route drama check ep01 --input ep01/final.mp4` 验收。绘图、配音和剪辑沿用各自的工具。
 
@@ -84,4 +100,4 @@ ComfyUI 调度模板依赖自备的 `source/workflows`，其中包含 `comfy_boo
 - `video-use` 提供可编辑剪辑清单和拼接辅助脚本。 [Browser Use Video Use](https://github.com/browser-use/video-use)
 - Blender 图解参考中的社区技能出处见[板级图解](source/video-shot/references/diagram-board.md#board)。
 
-[MIT](LICENSE) 适用于本仓库原创的 `video-shot` 调度、说明和模板。上游技能、第三方运行时、软件、字体和模型分别按各自许可获取及使用。本仓库发布内容仅含整合层与源模板。
+[MIT](LICENSE) 适用于本仓库原创的 `video-shot` 调度、说明和模板。上游技能、第三方运行时、软件、字体和模型分别按各自许可获取及使用。展示动图独立于技能安装目录，样片与素材不随技能分发。《曜隙 50》为虚构产品，《掠日线》为游戏概念 CG。
